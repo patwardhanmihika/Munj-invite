@@ -48,3 +48,48 @@ document.addEventListener("touchend", (e) => {
         openPage(pageOrder[currentIndex - 1]);
     }
 }, { passive: true });
+
+// =================================
+// BACKGROUND MUSIC CONTROL
+// =================================
+const bgMusic = document.getElementById("bg-music");
+const musicBtn = document.getElementById("music-toggle");
+let isPlaying = false;
+let userMuted = false;
+
+function playMusic() {
+    if (!bgMusic || userMuted) return;
+    bgMusic.volume = 0.4; // Soft 40% volume
+    bgMusic.play().then(() => {
+        isPlaying = true;
+        musicBtn.textContent = "🔊";
+    }).catch(() => {
+        // Browser blocked autoplay until user interacts
+    });
+}
+
+function toggleMusic() {
+    if (!bgMusic) return;
+    if (isPlaying) {
+        bgMusic.pause();
+        isPlaying = false;
+        userMuted = true;
+        musicBtn.textContent = "🔇";
+    } else {
+        userMuted = false;
+        playMusic();
+    }
+}
+
+// Automatically start music on the guest's first tap or swipe
+document.addEventListener("click", playMusic, { once: true });
+document.addEventListener("touchstart", playMusic, { once: true });
+
+// Pause music automatically if the guest minimizes WhatsApp/browser
+document.addEventListener("visibilitychange", () => {
+    if (document.hidden && isPlaying) {
+        bgMusic.pause();
+    } else if (!document.hidden && isPlaying && !userMuted) {
+        bgMusic.play();
+    }
+});
