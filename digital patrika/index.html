@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Upanayanam Invitation</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <main class="website">
+
+        <!-- PAGE 1: MAIN INVITATION -->
+        <section id="cover" class="page active">
+            <img
+                src="assets/index1.png"
+                alt="Main Upanayanam invitation"
+                class="invitation-image"
+            >
+            <div class="navigation">
+                <button onclick="openPage('details')">
+                    Open Invitation →
+                </button>
+            </div>
+        </section>
+
+
+        <!-- PAGE 2: CEREMONY DETAILS -->
+        <section id="details" class="page">
+            <img
+                src="assets/details.png"
+                alt="Upanayanam ceremony details"
+                class="invitation-image"
+            >
+            <div class="navigation">
+                <button class="back-button" onclick="openPage('cover')">
+                    ← Back
+                </button>
+                <button onclick="openPage('venue')">
+                    View Venue →
+                </button>
+            </div>
+        </section>
+
+
+        <!-- PAGE 3: VENUE -->
+        <section id="venue" class="page">
+            <img
+                src="assets/venue.png"
+                alt="Upanayanam venue details"
+                class="invitation-image"
+            >
+
+            <!-- GOOGLE MAPS BUTTONS -->
+            <div class="location-buttons">
+                <a
+                    href="https://maps.app.goo.gl/RXA8K67rczaWryby6"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="location-btn"
+                >
+                    📍 Munj Venue
+                </a>
+
+                <a
+                    href="https://maps.app.goo.gl/wn1g2xwXgFMyhtg78"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="location-btn"
+                >
+                    🏠 Home Address
+                </a>
+            </div>
+
+            <!-- NAVIGATION BUTTONS -->
+            <div class="navigation">
+                <button class="back-button" onclick="openPage('details')">
+                    ← Back
+                </button>
+                <button onclick="openPage('cover')">
+                    Return to Cover ↺
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
