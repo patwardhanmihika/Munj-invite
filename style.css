@@ -173,30 +173,4 @@ html, body {
     }
 }
 
-/* =================================
-   7. FLOATING MUSIC BUTTON
-================================= */
-.music-btn {
-    position: fixed;
-    top: 14px;
-    right: 14px;
-    z-index: 1000;
-    width: 42px;
-    height: 42px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #8b251b, #a94325);
-    color: #fff8e8;
-    border: 1.5px solid #d5ad62;
-    font-size: 18px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    box-shadow: 0 4px 12px rgba(90, 40, 20, 0.25);
-    transition: transform 0.2s ease;
-}
-
-.music-btn:active {
-    transform: scale(0.92);
-}
 
